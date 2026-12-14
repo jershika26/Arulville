@@ -1,0 +1,40 @@
+:root {
+  /* Core Palette — extracted from Arulville Mobile Revised & Desktop Prototypes */
+  --bg-parchment: #f5ecd8;
+  --bg-parchment-deep: #ebdcb9;
+  --bg-paper: #faf5ea;
+  --bg-card: #fcf8ef;
+
+  --bar-espresso: #34231b;
+  --bar-espresso-soft: #432e24;
+  --accent-copper: #b16f45;
+  --accent-copper-hover: #c98559;
+  --accent-copper-muted: rgba(177, 111, 69, 0.25);
+
+  --heading-moss: #33462f;
+  --subheading-taupe: #79634e;
+  --text-ink: #403125;
+  --text-muted: #6c5a49;
+  --text-chrome: #ebdec9;
+
+  --border-warm: #d9ccb4;
+  --border-frame: #e5dac3;
+  --shadow-frame: 0 4px 16px rgba(52, 35, 27, 0.08);
+  --shadow-elevated: 0 18px 48px rgba(34, 22, 16, 0.22);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: Georgia, 'Lora', 'Times New Roman', serif;
+  --font-ui: 'Plus Jakarta Sans', 'Aptos', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout Dimensions */
+  --header-h-desktop: 76px;
+  --footer-h-desktop: 46px;
+  --header-h-mobile: 66px;
+  --footer-h-mobile: 44px;
+  --container-max: 1180px;
+  --prose-max: 760px;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
