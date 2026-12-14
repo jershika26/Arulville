@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Arulville — An Architectural Legacy
-   Responsive Parchment Editorial Stylesheet (Desktop & Mobile Views)
-   ========================================================================== */
+
 
 *,
 *::before,
@@ -367,24 +364,6 @@ a {
   text-align: center;
   margin: 0 auto 1.6rem;
   max-width: 780px;
-}
-
-.page-overline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0.85rem;
-  padding: 0.45rem 1.2rem;
-  border-radius: 999px;
-  background-color: rgba(252, 248, 239, 0.78);
-  border: 1px solid rgba(143, 75, 35, 0.22);
-  color: #8f4b23;
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1;
 }
 
 .page-title {
@@ -888,72 +867,6 @@ a {
   text-overflow: ellipsis;
 }
 
-.footer-pager {
-  display: none;
-  align-items: center;
-  gap: 1.25rem;
-  font-family: var(--font-ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.footer-pager-btn {
-  background: transparent;
-  border: none;
-  padding: 0.25rem 0.4rem;
-  color: var(--accent-copper);
-  font-family: inherit;
-  font-size: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  transition: color 0.2s ease, opacity 0.2s ease;
-}
-
-.footer-pager-btn:hover:not(:disabled) {
-  color: var(--text-chrome);
-}
-
-.footer-pager-btn:disabled {
-  opacity: 0.32;
-  cursor: default;
-}
-
-.footer-page-num {
-  color: rgba(235, 222, 201, 0.8);
-}
-
-.footer-right {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  flex-shrink: 0;
-}
-
-.footer-mobile-nav-btn {
-  background: transparent;
-  border: 1px solid rgba(177, 111, 69, 0.35);
-  border-radius: 2px;
-  padding: 0.18rem 0.42rem;
-  color: var(--accent-copper);
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  line-height: 1.2;
-}
-
-.footer-mobile-nav-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-.footer-mobile-counter {
-  font-family: var(--font-ui);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--accent-copper);
-}
-
 /* Floating Circular Back-to-Top Button (Arulville Theme) */
 .floating-top-btn {
   position: fixed;
@@ -1362,13 +1275,6 @@ a {
     font-size: 0.7rem;
   }
 
-  .footer-pager {
-    display: flex;
-  }
-
-  .footer-mobile-nav-btn {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -143,13 +143,13 @@ window.ARULVILLE_DATA = {
       'Its legacy is not intended to be a finished statement or a model to be copied unchanged. It is an invitation to carry forward useful ideas: respect for place, economy of means, attention to climate, the value of craft and the presence of nature in everyday life.',
     ],
     closing:
-      'A place can be personal in its origins, and generous in the ideas it leaves behind.',
+      '',
   },
 
   beyond: {
     overline: 'BEYOND ARULVILLE',
     title: 'Ideas that touched lives of others',
-    subtitle: 'From a home to shared habitats shaped by place and climate.',
+    subtitle: 'Beyond Arulville',
     projects: [
       {
         src: 'assets/beyond-1.jpg',
@@ -200,7 +200,7 @@ window.ARULVILLE_DATA = {
       'Beyond Arulville, one can experience the same climatic sensitivity, minimalism and sustainability—where the answers differ from place to place, yet the starting point remains the same: understand the land and design in response to it.',
     ],
     closing:
-      'The principles of a thoughtful home can shape a more thoughtful community.',
+      '',
   },
 
   media: {
@@ -291,7 +291,7 @@ window.ARULVILLE_DATA = {
       },
     ],
     closingTitle: 'An idea shaped by nature. An architectural legacy that keeps evolving.',
-    closingSub: 'Explore the stories, conversations and photographs that document Arulville’s journey.',
+    closingSub: '',
   },
 
   gallery: {

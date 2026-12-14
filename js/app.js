@@ -9,12 +9,6 @@
   const mobileActiveLabelEl = document.getElementById('mobile-active-label');
   const hamburgerBtn = document.getElementById('hamburger-btn');
 
-  const footerPrevBtn = document.getElementById('footer-prev-btn');
-  const footerNextBtn = document.getElementById('footer-next-btn');
-  const footerPageNumEl = document.getElementById('footer-page-num');
-  const footerMobilePrev = document.getElementById('footer-mobile-prev');
-  const footerMobileNext = document.getElementById('footer-mobile-next');
-  const footerMobileCounter = document.getElementById('footer-mobile-counter');
   const floatingTopBtn = document.getElementById('floating-top-btn');
 
   const lightboxBackdrop = document.getElementById('lightbox-backdrop');
@@ -104,15 +98,6 @@
     });
 
     mobileActiveLabelEl.textContent = activePage.label;
-    footerPageNumEl.textContent = `PAGE ${activePage.num}`;
-    footerMobileCounter.textContent = `${activePage.num} / 0${DATA.pages.length}`;
-
-    const hasPrev = idx > 0;
-    const hasNext = idx < DATA.pages.length - 1;
-    footerPrevBtn.disabled = !hasPrev;
-    footerMobilePrev.disabled = !hasPrev;
-    footerNextBtn.disabled = !hasNext;
-    footerMobileNext.disabled = !hasNext;
   }
 
   function scrollToSection(sectionId, instant) {
@@ -134,14 +119,6 @@
       window.history.replaceState(null, '', '#' + valid);
     } catch (_) {
       // Ignore on restricted file:// origins
-    }
-  }
-
-  function stepSection(delta) {
-    const idx = getPageIndex(currentPageId);
-    const nextIdx = idx + delta;
-    if (nextIdx >= 0 && nextIdx < DATA.pages.length) {
-      scrollToSection(DATA.pages[nextIdx].id);
     }
   }
 
@@ -254,7 +231,6 @@
       <section class="page-stage" id="philosophy" data-section-id="philosophy" aria-labelledby="philosophy-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <div class="page-overline">03 · PHILOSOPHY</div>
             <h2 class="page-title" id="philosophy-title">${escapeHtml(d.title)}</h2>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
@@ -285,7 +261,6 @@
       <section class="page-stage page-stage--tinted" id="landscape" data-section-id="landscape" aria-labelledby="landscape-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <div class="page-overline">04 · LANDSCAPE</div>
             <h2 class="page-title" id="landscape-title">${escapeHtml(d.title)}</h2>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
@@ -316,7 +291,6 @@
       <section class="page-stage" id="legacy" data-section-id="legacy" aria-labelledby="legacy-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <div class="page-overline">05 · LEGACY</div>
             <h2 class="page-title" id="legacy-title">${escapeHtml(d.title)}</h2>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
@@ -348,7 +322,6 @@
       <section class="page-stage page-stage--tinted" id="beyond" data-section-id="beyond" aria-labelledby="beyond-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <div class="page-overline">06 · ${escapeHtml(d.overline)}</div>
             <h2 class="page-title" id="beyond-title">${escapeHtml(d.title)}</h2>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
@@ -406,7 +379,6 @@
       <section class="page-stage" id="media" data-section-id="media" aria-labelledby="media-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <div class="page-overline">07 · ${escapeHtml(d.overline)}</div>
             <h2 class="page-title" id="media-title">${escapeHtml(d.title)}</h2>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
@@ -472,7 +444,6 @@
       <section class="page-stage page-stage--tinted" id="gallery" data-section-id="gallery" aria-labelledby="gallery-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <div class="page-overline">08 · ${escapeHtml(d.overline)}</div>
             <h2 class="page-title" id="gallery-title">${escapeHtml(d.title)}</h2>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
@@ -714,18 +685,6 @@
     }
   });
 
-  footerPrevBtn.addEventListener('click', function () {
-    stepSection(-1);
-  });
-  footerNextBtn.addEventListener('click', function () {
-    stepSection(1);
-  });
-  footerMobilePrev.addEventListener('click', function () {
-    stepSection(-1);
-  });
-  footerMobileNext.addEventListener('click', function () {
-    stepSection(1);
-  });
   if (floatingTopBtn) {
     floatingTopBtn.addEventListener('click', function () {
       scrollToSection('home');
