@@ -90,35 +90,41 @@
     const activePage = DATA.pages[idx] || DATA.pages[0];
 
     desktopNavEl.querySelectorAll('[data-scroll-nav]').forEach((el) => {
-      el.classList.toggle('is-active', el.getAttribute('data-scroll-nav') === activePage.id);
+      const active = el.getAttribute('data-scroll-nav') === activePage.id;
+      el.classList.toggle('is-active', active);
+      if (active) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
     });
 
     mobileDrawerListEl.querySelectorAll('[data-scroll-nav]').forEach((el) => {
-      el.classList.toggle('is-active', el.getAttribute('data-scroll-nav') === activePage.id);
+      const active = el.getAttribute('data-scroll-nav') === activePage.id;
+      el.classList.toggle('is-active', active);
+      if (active) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
     });
 
     mobileActiveLabelEl.textContent = activePage.label;
+    document.title =
+      activePage.id === 'home'
+        ? 'Arulville — An Architectural Legacy'
+        : `Arulville — ${activePage.label.charAt(0) + activePage.label.slice(1).toLowerCase()}`;
   }
 
   function scrollToSection(sectionId, instant) {
     const valid = DATA.pages.some((p) => p.id === sectionId) ? sectionId : 'home';
     setDrawerOpen(false);
-
-    if (valid === 'home') {
-      window.scrollTo({ top: 0, behavior: instant ? 'instant' : 'smooth' });
-    } else {
-      const target = document.getElementById(valid);
-      if (target) {
-        target.querySelectorAll('.reveal-item').forEach((el) => el.classList.add('is-revealed'));
-        target.scrollIntoView({ behavior: instant ? 'instant' : 'smooth', block: 'start' });
-      }
-    }
-
+    renderRoute(valid);
+    window.scrollTo({ top: 0, behavior: instant ? 'instant' : 'smooth' });
     updateActiveChrome(valid);
-    try {
-      window.history.replaceState(null, '', '#' + valid);
-    } catch (_) {
-      // Ignore on restricted file:// origins
+    if (floatingTopBtn) {
+      floatingTopBtn.classList.toggle('is-visible', window.scrollY > 240);
+    }
+    if ((window.location.hash || '#home') !== '#' + valid) {
+      try {
+        window.history.pushState(null, '', '#' + valid);
+      } catch (_) {
+        window.location.hash = valid;
+      }
     }
   }
 
@@ -170,6 +176,7 @@
   function renderHomeSection() {
     return `
       <section class="page-stage page-stage--home" id="home" data-section-id="home" aria-label="Home — Arulville">
+        <h1 class="skip-link">Arulville — An Architectural Legacy</h1>
         <div class="home-hero">
           <div class="home-hero-media">
             <img
@@ -179,8 +186,14 @@
             />
             <img
               class="home-hero-img-mobile"
-              src="assets/hero-mobile.jpg"
+              src="assets/hero-mobile-photo.jpg"
               alt="Arulville brick-jali entrance gateway beneath mature trees"
+            />
+            <div class="home-hero-mobile-scrim" aria-hidden="true"></div>
+            <img
+              class="home-hero-mobile-wordmark"
+              src="assets/hero-mobile-wordmark.png"
+              alt="Arulville — An Architectural Legacy"
             />
           </div>
         </div>
@@ -201,7 +214,7 @@
       <section class="page-stage page-stage--tinted" id="about" data-section-id="about" aria-labelledby="about-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h2 class="page-title" id="about-title">${escapeHtml(d.title)}</h2>
+            <h1 class="page-title" id="about-title">${escapeHtml(d.title)}</h1>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
 
@@ -231,7 +244,7 @@
       <section class="page-stage" id="philosophy" data-section-id="philosophy" aria-labelledby="philosophy-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h2 class="page-title" id="philosophy-title">${escapeHtml(d.title)}</h2>
+            <h1 class="page-title" id="philosophy-title">${escapeHtml(d.title)}</h1>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
 
@@ -261,11 +274,11 @@
       <section class="page-stage page-stage--tinted" id="landscape" data-section-id="landscape" aria-labelledby="landscape-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h2 class="page-title" id="landscape-title">${escapeHtml(d.title)}</h2>
+            <h1 class="page-title" id="landscape-title">${escapeHtml(d.title)}</h1>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
 
-          <div class="photo-grid photo-grid--three">
+          <div class="photo-grid photo-grid--three photo-grid--landscape">
             ${d.photos.map((p, i) => photoCardHtml(p, i, 'landscape')).join('')}
           </div>
 
@@ -291,7 +304,7 @@
       <section class="page-stage" id="legacy" data-section-id="legacy" aria-labelledby="legacy-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h2 class="page-title" id="legacy-title">${escapeHtml(d.title)}</h2>
+            <h1 class="page-title" id="legacy-title">${escapeHtml(d.title)}</h1>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
 
@@ -301,7 +314,7 @@
 
           <div class="prose-block">
             ${d.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
-            <p class="prose-closing">${escapeHtml(d.closing)}</p>
+            ${d.closing ? `<p class="prose-closing">${escapeHtml(d.closing)}</p>` : ''}
           </div>
         </div>
         ${watermarkHtml()}
@@ -322,7 +335,7 @@
       <section class="page-stage page-stage--tinted" id="beyond" data-section-id="beyond" aria-labelledby="beyond-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h2 class="page-title" id="beyond-title">${escapeHtml(d.title)}</h2>
+            <h1 class="page-title" id="beyond-title">${escapeHtml(d.title)}</h1>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
 
@@ -332,7 +345,7 @@
 
           <div class="prose-block">
             ${d.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
-            <p class="prose-closing">${escapeHtml(d.closing)}</p>
+            ${d.closing ? `<p class="prose-closing">${escapeHtml(d.closing)}</p>` : ''}
           </div>
         </div>
         ${watermarkHtml()}
@@ -379,7 +392,7 @@
       <section class="page-stage" id="media" data-section-id="media" aria-labelledby="media-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h2 class="page-title" id="media-title">${escapeHtml(d.title)}</h2>
+            <h1 class="page-title" id="media-title">${escapeHtml(d.title)}</h1>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
 
@@ -391,7 +404,7 @@
 
           <div class="prose-block">
             <p><strong>${escapeHtml(d.closingTitle)}</strong></p>
-            <p class="prose-closing">${escapeHtml(d.closingSub)}</p>
+            ${d.closingSub ? `<p class="prose-closing">${escapeHtml(d.closingSub)}</p>` : ''}
           </div>
         </div>
         ${watermarkHtml()}
@@ -444,7 +457,7 @@
       <section class="page-stage page-stage--tinted" id="gallery" data-section-id="gallery" aria-labelledby="gallery-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h2 class="page-title" id="gallery-title">${escapeHtml(d.title)}</h2>
+            <h1 class="page-title" id="gallery-title">${escapeHtml(d.title)}</h1>
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
 
@@ -468,55 +481,29 @@
     if (!targets.length) return;
 
     targets.forEach((el) => {
-      el.classList.add('reveal-item');
-      const siblings = el.parentElement
-        ? Array.from(el.parentElement.children).filter((c) => c.classList.contains(el.classList[0]))
-        : [];
-      const siblingIndex = siblings.indexOf(el);
-      if (siblingIndex > 0) {
-        el.style.transitionDelay = `${Math.min(siblingIndex, 5) * 80}ms`;
-      }
+      el.classList.add('reveal-item', 'is-revealed');
     });
-
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach((el) => el.classList.add('is-revealed'));
-      return;
-    }
-
-    const revealObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            el.classList.add('is-revealed');
-            obs.unobserve(el);
-            window.setTimeout(function () {
-              el.style.transitionDelay = '0ms';
-            }, 850);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    targets.forEach((el) => revealObserver.observe(el));
   }
 
-  function renderSinglePage() {
-    renderNavShell();
-    mainEl.innerHTML = [
-      renderHomeSection(),
-      renderAboutSection(),
-      renderPhilosophySection(),
-      renderLandscapeSection(),
-      renderLegacySection(),
-      renderBeyondSection(),
-      renderMediaSection(),
-      renderGallerySection(),
-    ].join('');
+  function renderRoute(sectionId) {
+    const renderers = {
+      home: renderHomeSection,
+      about: renderAboutSection,
+      philosophy: renderPhilosophySection,
+      landscape: renderLandscapeSection,
+      legacy: renderLegacySection,
+      beyond: renderBeyondSection,
+      media: renderMediaSection,
+      gallery: renderGallerySection,
+    };
 
+    currentGalleryFilter = 'All';
+    if (!desktopNavEl.children.length) {
+      renderNavShell();
+    }
+    mainEl.innerHTML = (renderers[sectionId] || renderers.home)();
+    updateActiveChrome(sectionId);
     initScrollReveals();
-    initScrollSpy();
   }
 
   function initScrollSpy() {
@@ -687,8 +674,16 @@
 
   if (floatingTopBtn) {
     floatingTopBtn.addEventListener('click', function () {
-      scrollToSection('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+
+    window.addEventListener(
+      'scroll',
+      function () {
+        floatingTopBtn.classList.toggle('is-visible', window.scrollY > 240);
+      },
+      { passive: true }
+    );
   }
 
   mainEl.addEventListener('click', function (e) {
@@ -759,19 +754,16 @@
   });
 
   // Initial Boot
-  renderSinglePage();
+  const initialHash = (window.location.hash || '#home').replace(/^#\/?/, '').toLowerCase();
+  const initialSection = DATA.pages.some((p) => p.id === initialHash) ? initialHash : 'home';
+  renderRoute(initialSection);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  updateActiveChrome(initialSection);
 
   window.addEventListener('hashchange', function () {
     const hash = (window.location.hash || '#home').replace(/^#\/?/, '').toLowerCase();
-    if (DATA.pages.some((p) => p.id === hash)) {
+    if (DATA.pages.some((p) => p.id === hash) && hash !== currentPageId) {
       scrollToSection(hash);
     }
   });
-
-  const initialHash = (window.location.hash || '').replace(/^#\/?/, '').toLowerCase();
-  if (initialHash && DATA.pages.some((p) => p.id === initialHash) && initialHash !== 'home') {
-    window.requestAnimationFrame(function () {
-      scrollToSection(initialHash, true);
-    });
-  }
 })();
