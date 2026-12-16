@@ -10,7 +10,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background-color: #f8cf86;
+  background-color: #fdc853;
 }
 
 body {
@@ -26,31 +26,33 @@ body {
   overflow-x: hidden;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: #f8cf86;
-  background-image: url('../assets/parchment-bg.jpg');
-  background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-
+/* Background: shared paper + per-device drawing, only between header and footer */
+body::before,
 body::after {
   content: '';
   position: fixed;
-  inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('../assets/crumpled-paper-texture.png');
-  background-position: center center;
-  background-size: cover;
   background-repeat: no-repeat;
-  opacity: 0.45;
-  mix-blend-mode: soft-light;
+}
+
+body::before {
+  top: var(--header-h-mobile);
+  right: 0;
+  bottom: var(--footer-h-mobile);
+  left: 0;
+  background: url('../assets/background-paper-mobile.jpg') center / 100% 100% no-repeat;
+}
+
+body::after {
+  right: 3.3%;
+  bottom: calc(var(--footer-h-mobile) + 1.5vh);
+  left: 5%;
+  height: calc((100vh - var(--header-h-mobile) - var(--footer-h-mobile)) * 0.46);
+  height: calc((100dvh - var(--header-h-mobile) - var(--footer-h-mobile)) * 0.46);
+  background-image: url('../assets/background-art-mobile.png');
+  background-position: right bottom;
+  background-size: contain;
 }
 
 img {
@@ -335,6 +337,7 @@ a {
   display: flex;
   flex-direction: column;
   padding-top: var(--header-h-mobile);
+  padding-bottom: var(--footer-h-mobile);
   overflow: hidden;
 }
 
@@ -897,8 +900,10 @@ a {
    -------------------------------------------------------------------------- */
 
 .site-footer {
-  position: sticky;
+  position: fixed;
+  right: 0;
   bottom: 0;
+  left: 0;
   z-index: 90;
   height: var(--footer-h-mobile);
   background-color: var(--bar-espresso);
@@ -1211,6 +1216,16 @@ a {
     height: var(--footer-h-desktop);
   }
 
+  body::before {
+    top: var(--header-h-desktop);
+    bottom: var(--footer-h-desktop);
+  }
+
+  body::after {
+    bottom: calc(var(--footer-h-desktop) + 1.5vh);
+    height: calc((100vh - var(--header-h-desktop) - var(--footer-h-desktop)) * 0.48);
+  }
+
   .site-header {
     height: var(--header-h-desktop);
   }
@@ -1240,6 +1255,7 @@ a {
 
   .site-main {
     padding-top: var(--header-h-desktop);
+    padding-bottom: var(--footer-h-desktop);
   }
 
   .page-stage {
@@ -1477,23 +1493,6 @@ a {
   }
 }
 
-@media (max-width: 959px), (min-width: 960px) and (orientation: portrait) {
-  html {
-    background-color: #fdc54e;
-    background-image: url('../assets/mobile-background.png');
-    background-position: center top;
-    background-size: 100% 100vh;
-    background-size: 100% 100lvh;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-  }
-
-  body::before,
-  body::after {
-    display: none;
-  }
-}
-
 @media (max-width: 520px) {
   .media-mosaic-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1558,5 +1557,53 @@ a {
 
   .photo-grid--beyond .gallery-card-meta {
     font-size: 0.62rem;
+  }
+}
+
+/* Landscape desktop uses the desktop drawing */
+@media (min-width: 960px) and (orientation: landscape) {
+  body::after {
+    left: 24%;
+    right: 2%;
+    background-image: url('../assets/background-art-desktop.png');
+  }
+}
+
+/* Non-preview photo cards (all pages except Media and Gallery) */
+.gallery-card-btn--static {
+  font-size: 13.333px;
+  line-height: normal;
+  cursor: default;
+}
+
+@media (min-width: 960px) and (orientation: landscape) {
+  body::before {
+    background-image: url('../assets/background-paper.jpg');
+  }
+}
+
+/* Readability: soften the desktop drawing behind body text */
+@media (min-width: 960px) and (orientation: landscape) {
+  body::after {
+    opacity: 0.4;
+  }
+}
+
+/* Media and Gallery: reserve a clear strip under the last row so the full watermark shows */
+#gallery .page-content-wrap {
+  padding-bottom: calc((100vh - var(--header-h-mobile) - var(--footer-h-mobile)) * 0.4 + 2vh);
+}
+
+#media .page-content-wrap {
+  padding-bottom: calc((100vh - var(--header-h-mobile) - var(--footer-h-mobile)) * 0.3 + 2vh);
+}
+
+@media (min-width: 960px) {
+  #gallery .page-content-wrap {
+    padding-bottom: calc((100vh - var(--header-h-desktop) - var(--footer-h-desktop)) * 0.4 + 2vh);
+  }
+
+  #media .page-content-wrap {
+    padding-bottom: calc((100vh - var(--header-h-desktop) - var(--footer-h-desktop)) * 0.3 + 2vh);
   }
 }

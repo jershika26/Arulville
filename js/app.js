@@ -24,7 +24,6 @@
   const lightboxStagePrev = document.getElementById('lightbox-stage-prev');
   const lightboxStageNext = document.getElementById('lightbox-stage-next');
 
-  let currentPageId = 'home';
   let currentGalleryFilter = 'All';
 
   const modalGroups = {};
@@ -45,6 +44,10 @@
     return DATA.pages.findIndex((p) => p.id === id);
   }
 
+  function getPagePath(id) {
+    return id === 'home' ? 'index.html' : `${id}.html`;
+  }
+
   function setDrawerOpen(open) {
     mobileDrawerEl.classList.toggle('is-open', open);
     mobileDrawerEl.setAttribute('aria-hidden', String(!open));
@@ -57,14 +60,14 @@
       .filter((p) => p.navGroup === 'main')
       .map(
         (p) =>
-          `<a class="desktop-nav-link" href="#${p.id}" data-scroll-nav="${p.id}">${p.label}</a>`
+          `<a class="desktop-nav-link" href="${getPagePath(p.id)}" data-page-link="${p.id}">${p.label}</a>`
       )
       .join('');
 
     const galleryPage = DATA.pages.find((p) => p.id === 'gallery');
     const galleryLink = galleryPage
       ? `<span class="nav-divider" aria-hidden="true"></span>
-         <a class="desktop-nav-link desktop-nav-gallery" href="#${galleryPage.id}" data-scroll-nav="${galleryPage.id}">${galleryPage.label}</a>`
+         <a class="desktop-nav-link desktop-nav-gallery" href="${getPagePath(galleryPage.id)}" data-page-link="${galleryPage.id}">${galleryPage.label}</a>`
       : '';
 
     desktopNavEl.innerHTML = mainLinks + galleryLink;
@@ -73,7 +76,7 @@
       .map(
         (p) => `
         <li>
-          <a class="mobile-drawer-link" href="#${p.id}" data-scroll-nav="${p.id}">
+          <a class="mobile-drawer-link" href="${getPagePath(p.id)}" data-page-link="${p.id}">
             <span>${p.label}</span>
             <span class="mobile-drawer-num">${p.num}</span>
           </a>
@@ -84,20 +87,19 @@
 
   function updateActiveChrome(sectionId) {
     if (!sectionId) return;
-    currentPageId = sectionId;
 
     const idx = getPageIndex(sectionId);
     const activePage = DATA.pages[idx] || DATA.pages[0];
 
-    desktopNavEl.querySelectorAll('[data-scroll-nav]').forEach((el) => {
-      const active = el.getAttribute('data-scroll-nav') === activePage.id;
+    desktopNavEl.querySelectorAll('[data-page-link]').forEach((el) => {
+      const active = el.getAttribute('data-page-link') === activePage.id;
       el.classList.toggle('is-active', active);
       if (active) el.setAttribute('aria-current', 'page');
       else el.removeAttribute('aria-current');
     });
 
-    mobileDrawerListEl.querySelectorAll('[data-scroll-nav]').forEach((el) => {
-      const active = el.getAttribute('data-scroll-nav') === activePage.id;
+    mobileDrawerListEl.querySelectorAll('[data-page-link]').forEach((el) => {
+      const active = el.getAttribute('data-page-link') === activePage.id;
       el.classList.toggle('is-active', active);
       if (active) el.setAttribute('aria-current', 'page');
       else el.removeAttribute('aria-current');
@@ -110,37 +112,24 @@
         : `Arulville — ${activePage.label.charAt(0) + activePage.label.slice(1).toLowerCase()}`;
   }
 
-  function scrollToSection(sectionId, instant) {
-    const valid = DATA.pages.some((p) => p.id === sectionId) ? sectionId : 'home';
-    setDrawerOpen(false);
-    renderRoute(valid);
-    window.scrollTo({ top: 0, behavior: instant ? 'instant' : 'smooth' });
-    updateActiveChrome(valid);
-    if (floatingTopBtn) {
-      floatingTopBtn.classList.toggle('is-visible', window.scrollY > 240);
-    }
-    if ((window.location.hash || '#home') !== '#' + valid) {
-      try {
-        window.history.pushState(null, '', '#' + valid);
-      } catch (_) {
-        window.location.hash = valid;
-      }
-    }
-  }
-
   function galleryStyleCardHtml(opts) {
     const animStyle = opts.animateFilter ? ` style="animation-delay:${opts.index * 55}ms"` : '';
     const imgStyle = opts.position ? ` style="object-position:${escapeHtml(opts.position)}"` : '';
     const extraClass = opts.animateFilter ? ' gallery-card--filtered' : '';
 
-    return `
-      <figure class="gallery-card${extraClass}"${animStyle}>
-        <button
-          type="button"
+    const tag = opts.isStatic ? 'div' : 'button';
+    const triggerAttrs = opts.isStatic
+      ? 'class="gallery-card-btn gallery-card-btn--static"'
+      : `type="button"
           class="gallery-card-btn"
           data-modal-group="${escapeHtml(opts.groupKey)}"
           data-modal-index="${opts.index}"
-          aria-label="Enlarge photograph: ${escapeHtml(opts.title)}"
+          aria-label="Enlarge photograph: ${escapeHtml(opts.title)}"`;
+
+    return `
+      <figure class="gallery-card${extraClass}"${animStyle}>
+        <${tag}
+          ${triggerAttrs}
         >
           <img
             class="gallery-card-img"
@@ -152,7 +141,7 @@
             <h3 class="gallery-card-title">${escapeHtml(opts.title)}</h3>
             ${opts.meta ? `<span class="gallery-card-meta">${escapeHtml(opts.meta)}</span>` : ''}
           </figcaption>
-        </button>
+        </${tag}>
       </figure>
     `;
   }
@@ -166,6 +155,7 @@
       index,
       groupKey,
       animateFilter: false,
+      isStatic: true,
     });
   }
 
@@ -495,63 +485,6 @@
     initScrollReveals();
   }
 
-  function initScrollSpy() {
-    const sections = Array.from(mainEl.querySelectorAll('[data-section-id]'));
-    if (!sections.length) return;
-
-    function syncByScrollPosition() {
-      if (floatingTopBtn) {
-        floatingTopBtn.classList.toggle('is-visible', window.scrollY > 240);
-      }
-
-      // Check if user reached bottom of document -> highlight final section
-      const scrollBottom = window.scrollY + window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
-      if (docHeight - scrollBottom < 36) {
-        updateActiveChrome(sections[sections.length - 1].getAttribute('data-section-id'));
-        return;
-      }
-
-      const headerOffset = window.innerWidth >= 960 ? 110 : 95;
-      const targetY = window.scrollY + headerOffset + window.innerHeight * 0.22;
-
-      let active = sections[0].getAttribute('data-section-id');
-      for (const sec of sections) {
-        if (sec.offsetTop <= targetY) {
-          active = sec.getAttribute('data-section-id');
-        }
-      }
-      updateActiveChrome(active);
-    }
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        () => {
-          syncByScrollPosition();
-        },
-        { rootMargin: '-18% 0px -55% 0px', threshold: [0, 0.15, 0.5] }
-      );
-      sections.forEach((sec) => observer.observe(sec));
-    }
-
-    let scrollTicking = false;
-    window.addEventListener(
-      'scroll',
-      function () {
-        if (!scrollTicking) {
-          scrollTicking = true;
-          window.requestAnimationFrame(function () {
-            syncByScrollPosition();
-            scrollTicking = false;
-          });
-        }
-      },
-      { passive: true }
-    );
-
-    syncByScrollPosition();
-  }
-
   function fitPhotoToStage() {
     if (!isPhotoModal || !lightboxImg.naturalWidth || !lightboxImg.naturalHeight) {
       lightboxImg.style.width = '';
@@ -641,15 +574,6 @@
   }
 
   // Event Listeners
-  document.addEventListener('click', function (e) {
-    const navTrigger = e.target.closest('[data-scroll-nav]');
-    if (navTrigger) {
-      e.preventDefault();
-      const targetId = navTrigger.getAttribute('data-scroll-nav');
-      scrollToSection(targetId);
-    }
-  });
-
   hamburgerBtn.addEventListener('click', function () {
     const isOpen = mobileDrawerEl.classList.contains('is-open');
     setDrawerOpen(!isOpen);
@@ -743,16 +667,8 @@
   });
 
   // Initial Boot
-  const initialHash = (window.location.hash || '#home').replace(/^#\/?/, '').toLowerCase();
-  const initialSection = DATA.pages.some((p) => p.id === initialHash) ? initialHash : 'home';
-  renderRoute(initialSection);
+  const requestedPage = (document.body.dataset.page || 'home').toLowerCase();
+  const initialPage = DATA.pages.some((p) => p.id === requestedPage) ? requestedPage : 'home';
+  renderRoute(initialPage);
   window.scrollTo({ top: 0, behavior: 'instant' });
-  updateActiveChrome(initialSection);
-
-  window.addEventListener('hashchange', function () {
-    const hash = (window.location.hash || '#home').replace(/^#\/?/, '').toLowerCase();
-    if (DATA.pages.some((p) => p.id === hash) && hash !== currentPageId) {
-      scrollToSection(hash);
-    }
-  });
 })();
