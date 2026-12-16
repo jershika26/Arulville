@@ -1622,8 +1622,9 @@ body * {
 }
 
 /* Mobile/tablet: the palm art sits in the page flow between the content and
-   the footer, so it never lies on top of the text. */
-@media (max-width: 959px) {
+   the footer, so it never lies on top of the text. Portrait screens count as
+   mobile/tablet at any width (e.g. 960px+ tablets and large phones). */
+@media (max-width: 959px), (min-width: 960px) and (orientation: portrait) {
   body::after {
     position: static;
     order: 1;
