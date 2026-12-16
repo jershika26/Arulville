@@ -169,10 +169,6 @@
     });
   }
 
-  function watermarkHtml() {
-    return `<img class="page-watermark" src="assets/palm-hut-watermark.png" alt="" aria-hidden="true" />`;
-  }
-
   function renderHomeSection() {
     return `
       <section class="page-stage page-stage--home" id="home" data-section-id="home" aria-label="Home — Arulville">
@@ -186,7 +182,7 @@
             />
             <img
               class="home-hero-img-mobile"
-              src="assets/hero-mobile-photo.jpg"
+              src="assets/hero-mobile-banner.png"
               alt="Arulville brick-jali entrance gateway beneath mature trees"
             />
             <div class="home-hero-mobile-scrim" aria-hidden="true"></div>
@@ -226,7 +222,6 @@
             ${d.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
           </div>
         </div>
-        ${watermarkHtml()}
       </section>
     `;
   }
@@ -256,7 +251,6 @@
             ${d.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
           </div>
         </div>
-        ${watermarkHtml()}
       </section>
     `;
   }
@@ -286,7 +280,6 @@
             ${d.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
           </div>
         </div>
-        ${watermarkHtml()}
       </section>
     `;
   }
@@ -317,7 +310,6 @@
             ${d.closing ? `<p class="prose-closing">${escapeHtml(d.closing)}</p>` : ''}
           </div>
         </div>
-        ${watermarkHtml()}
       </section>
     `;
   }
@@ -348,7 +340,6 @@
             ${d.closing ? `<p class="prose-closing">${escapeHtml(d.closing)}</p>` : ''}
           </div>
         </div>
-        ${watermarkHtml()}
       </section>
     `;
   }
@@ -407,7 +398,6 @@
             ${d.closingSub ? `<p class="prose-closing">${escapeHtml(d.closingSub)}</p>` : ''}
           </div>
         </div>
-        ${watermarkHtml()}
       </section>
     `;
   }
@@ -469,7 +459,6 @@
             ${buildGalleryCardsHtml(false)}
           </div>
         </div>
-        ${watermarkHtml()}
       </section>
     `;
   }
