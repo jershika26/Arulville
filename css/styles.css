@@ -1638,18 +1638,44 @@ body * {
     position: static;
     order: 1;
     flex: 0 0 auto;
-    /* svh stays constant while the toolbar animates, so the page doesn't jump */
-    height: calc((100vh - var(--header-h-mobile) - var(--footer-h-mobile)) * 0.46);
-    height: calc((100svh - var(--header-h-mobile) - var(--footer-h-mobile)) * 0.46);
-    margin: 1rem 3.3% calc(var(--footer-h-mobile) + 0.5rem) 5%;
+    /* Box matches the drawing (825x302), so there is no blank space above it */
+    height: auto;
+    aspect-ratio: 825 / 302;
+    margin: 0 3.3% calc(var(--footer-h-mobile) + 0.5rem) 5%;
+  }
+
+  /* The drawing follows the content, so trim the space between them */
+  body:not([data-page="home"]) .site-main {
+    padding-bottom: 0;
+  }
+
+  body:not([data-page="home"]) .page-stage {
+    min-height: 0;
+  }
+
+  .page-content-wrap {
+    padding-bottom: 1rem;
   }
 
   .site-footer {
     order: 2;
   }
 
+  /* Home shows only the banner: no palm art below it */
+  body[data-page="home"]::after {
+    display: none;
+  }
+
   #gallery .page-content-wrap,
   #media .page-content-wrap {
-    padding-bottom: 2rem;
+    padding-bottom: 1rem;
+  }
+}
+
+/* Phones: size the home page to the visible screen so nothing shows under the banner */
+@media (max-width: 959px) {
+  body[data-page="home"],
+  body[data-page="home"] .page-stage--home {
+    min-height: 0;
   }
 }
