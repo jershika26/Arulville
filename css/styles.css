@@ -1480,14 +1480,14 @@ a {
 @media (max-width: 959px), (min-width: 960px) and (orientation: portrait) {
   html {
     background-color: #fdc54e;
-  }
-
-  body::before {
-    background-color: transparent;
     background-image: url('../assets/mobile-background.png');
+    background-position: center center;
     background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
   }
 
+  body::before,
   body::after {
     display: none;
   }
