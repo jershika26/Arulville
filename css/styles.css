@@ -1621,15 +1621,22 @@ body * {
   font-family: var(--font-body) !important;
 }
 
-/* Mobile/tablet: the palm art scrolls with the page instead of floating over
-   the text. The paper texture stays fixed so it is not stretched over the
-   whole page height. */
+/* Mobile/tablet: the palm art sits in the page flow between the content and
+   the footer, so it never lies on top of the text. */
 @media (max-width: 959px) {
   body::after {
-    position: absolute;
+    position: static;
+    order: 1;
+    flex: 0 0 auto;
+    margin: 1rem 3.3% calc(var(--footer-h-mobile) + 0.5rem) 5%;
   }
 
-  #gallery .page-content-wrap {
-    padding-bottom: calc((100vh - var(--header-h-mobile) - var(--footer-h-mobile)) * 0.25 + 1vh);
+  .site-footer {
+    order: 2;
+  }
+
+  #gallery .page-content-wrap,
+  #media .page-content-wrap {
+    padding-bottom: 2rem;
   }
 }
