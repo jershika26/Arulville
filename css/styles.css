@@ -1481,8 +1481,9 @@ a {
   html {
     background-color: #fdc54e;
     background-image: url('../assets/mobile-background.png');
-    background-position: center center;
-    background-size: 100% 100%;
+    background-position: center top;
+    background-size: 100% 100vh;
+    background-size: 100% 100lvh;
     background-repeat: no-repeat;
     background-attachment: fixed;
   }
