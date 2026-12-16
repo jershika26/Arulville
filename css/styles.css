@@ -11,17 +11,24 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   background-color: #fdc853;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
 }
 
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   background-color: transparent;
   color: var(--text-ink);
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.75;
   overflow-x: hidden;
 }
@@ -394,7 +401,7 @@ a {
   margin: 0;
   color: var(--subheading-taupe);
   font-family: var(--font-body);
-  font-size: clamp(1.05rem, 2.5vw, 1.32rem);
+  font-size: clamp(1.15rem, 2.5vw, 1.42rem);
   font-style: italic;
   line-height: 1.45;
 }
@@ -408,7 +415,7 @@ a {
 .prose-block p {
   margin: 0 0 1.15rem;
   color: var(--text-ink);
-  font-size: clamp(1.15rem, 1.8vw, 1.28rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.38rem);
   line-height: 1.82;
 }
 
@@ -418,9 +425,9 @@ a {
 
 .prose-closing {
   margin-top: 1.35rem !important;
-  color: #8a4a24 !important;
+  color: #000 !important;
   font-style: italic;
-  font-size: clamp(1.04rem, 1.6vw, 1.18rem) !important;
+  font-size: clamp(1.15rem, 1.6vw, 1.28rem) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -704,7 +711,7 @@ a {
 
 .media-mosaic-title {
   margin: 0;
-  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.15;
@@ -729,7 +736,7 @@ a {
   color: #5a4838;
   font-family: var(--font-ui);
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.04em;
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
 }
@@ -837,9 +844,9 @@ a {
 .gallery-card-title {
   margin: 0 0 0.2rem;
   color: var(--bg-paper);
-  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display);
   font-size: clamp(1.22rem, 2.2vw, 1.48rem);
-  font-weight: 600;
+  font-weight: 100;
   line-height: 1.18;
   transform: translateY(8px);
   transition: transform 0.38s var(--ease-smooth);
@@ -1606,4 +1613,10 @@ a {
   #media .page-content-wrap {
     padding-bottom: calc((100vh - var(--header-h-desktop) - var(--footer-h-desktop)) * 0.3 + 2vh);
   }
+}
+
+/* Keep all editorial and interface text in the site's serif type family. */
+body,
+body * {
+  font-family: var(--font-body) !important;
 }

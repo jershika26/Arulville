@@ -13,8 +13,8 @@
 
   --heading-moss: #33462f;
   --subheading-taupe: #79634e;
-  --text-ink: #403125;
-  --text-muted: #6c5a49;
+  --text-ink: #000;
+  --text-muted: #000;
   --text-chrome: #ebdec9;
 
   --border-warm: #d9ccb4;
@@ -23,9 +23,9 @@
   --shadow-elevated: 0 18px 48px rgba(34, 22, 16, 0.22);
 
   /* Typography */
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: Georgia, 'Lora', 'Times New Roman', serif;
-  --font-ui: Georgia, 'Lora', 'Times New Roman', serif;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: Georgia, 'Times New Roman', serif;
+  --font-ui: Georgia, 'Times New Roman', serif;
 
   /* Layout Dimensions */
   --header-h-desktop: 90px;
