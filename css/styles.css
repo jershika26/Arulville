@@ -1625,10 +1625,22 @@ body * {
    the footer, so it never lies on top of the text. Portrait screens count as
    mobile/tablet at any width (e.g. 960px+ tablets and large phones). */
 @media (max-width: 959px), (min-width: 960px) and (orientation: portrait) {
+  /* Phone browsers resize the visible area while scrolling and repaint fixed
+     layers late. A paper layer pinned to top and bottom then stops mid-screen,
+     so give it a height that always reaches past the bottom edge. */
+  body::before {
+    bottom: auto;
+    height: calc(100vh + 200px);
+    height: calc(100lvh + 200px);
+  }
+
   body::after {
     position: static;
     order: 1;
     flex: 0 0 auto;
+    /* svh stays constant while the toolbar animates, so the page doesn't jump */
+    height: calc((100vh - var(--header-h-mobile) - var(--footer-h-mobile)) * 0.46);
+    height: calc((100svh - var(--header-h-mobile) - var(--footer-h-mobile)) * 0.46);
     margin: 1rem 3.3% calc(var(--footer-h-mobile) + 0.5rem) 5%;
   }
 
