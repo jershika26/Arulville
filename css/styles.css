@@ -1621,12 +1621,15 @@ body * {
   font-family: var(--font-body) !important;
 }
 
-/* Mobile/tablet: keep the paper texture and palm art scrolling with the page.
-   Fixed backgrounds get repositioned when the mobile browser toolbar shows or
-   hides, which made the artwork appear to jump over text while scrolling. */
+/* Mobile/tablet: the palm art scrolls with the page instead of floating over
+   the text. The paper texture stays fixed so it is not stretched over the
+   whole page height. */
 @media (max-width: 959px) {
-  body::before,
   body::after {
     position: absolute;
+  }
+
+  #gallery .page-content-wrap {
+    padding-bottom: calc((100vh - var(--header-h-mobile) - var(--footer-h-mobile)) * 0.25 + 1vh);
   }
 }
