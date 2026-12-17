@@ -230,7 +230,7 @@
             />
             <img
               class="home-hero-img-mobile"
-              src="assets/hero-mobile-banner.png"
+              src="assets/hero-mobile-banner.jpg"
               alt="Arulville brick-jali entrance gateway beneath mature trees"
             />
             <div class="home-hero-mobile-scrim" aria-hidden="true"></div>
