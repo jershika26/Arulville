@@ -564,16 +564,6 @@ a {
   padding: 0;
 }
 
-.photo-card-tag {
-  font-family: var(--font-ui);
-  font-style: normal;
-  font-size: 0.64rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-copper);
-  flex-shrink: 0;
-}
-
 /* --------------------------------------------------------------------------
    Legacy Prototype Feature Cards
    -------------------------------------------------------------------------- */

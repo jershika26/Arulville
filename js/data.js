@@ -147,7 +147,6 @@ window.ARULVILLE_DATA = {
   },
 
   beyond: {
-    overline: 'BEYOND ARULVILLE',
     title: 'Ideas that touched lives of others',
     subtitle: 'Beyond Arulville',
     projects: [
@@ -204,7 +203,6 @@ window.ARULVILLE_DATA = {
   },
 
   media: {
-    overline: 'MEDIA',
     title: 'Arulville in the Limelight',
     subtitle: 'An idea that found a voice in the media.',
     photos: [
@@ -268,7 +266,6 @@ window.ARULVILLE_DATA = {
   },
 
   gallery: {
-    overline: 'GALLERY',
     title: 'A Restrained Visual Language',
     subtitle: 'Observational architectural photography in natural light, honest materials and shade.',
     categories: [
@@ -278,7 +275,6 @@ window.ARULVILLE_DATA = {
       'Interiors',
       'Details & Craft',
       'Landscape & Ecology',
-      'Beyond Arulville',
     ],
     items: [
       { src: 'assets/gallery-04.jpg', category: 'Aerial & Site', title: 'Arulville', caption: 'A view of Arulville from the property gallery.' },
@@ -288,6 +284,7 @@ window.ARULVILLE_DATA = {
       { src: 'assets/gallery-33.jpg', category: 'Details & Craft', title: 'Deep Shaded Veranda', caption: 'An open veranda showing the timber roof structure and natural airflow.' },
       { src: 'assets/gallery-13.jpg', category: 'Landscape & Ecology', title: 'Lily Pond and Mature Trees', caption: 'Water, planting and mature trees as part of the living landscape.' },
       { src: 'assets/gallery-38.jpg', category: 'Landscape & Ecology', title: 'Planted Grounds', caption: 'Flowering plants and shade trees across the Arulville grounds.' },
+      { src: 'assets/gallery-arulville-courtyard.jpg', category: 'Exteriors', title: 'Courtyard in the Grove', caption: 'Traditional buildings and shaded gathering spaces beneath the mature trees.' },
       { src: 'assets/gallery-spiral-stair-house.jpg', category: 'Exteriors', title: 'House with the Spiral Stair', caption: 'An outdoor spiral stair rising to a tiled, brick-walled upper floor.' },
       { src: 'assets/gallery-entrance-porch.jpg', category: 'Exteriors', title: 'Entrance Beneath the Palms', caption: 'A tiled entrance porch framed by palms and dense planting.' },
       { src: 'assets/gallery-bougainvillea-pavilion.jpg', category: 'Exteriors', title: 'Pavilion Under Bougainvillea', caption: 'A timber-lattice pavilion shaded by a flowering bougainvillea canopy.' },
