@@ -789,7 +789,7 @@ a {
   padding: 0 1rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 0.75rem;
 }
 
@@ -798,7 +798,7 @@ a {
   font-size: 0.65rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-chrome);
+  color: var(--logo-copper);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
