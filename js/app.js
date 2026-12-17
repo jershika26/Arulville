@@ -399,6 +399,7 @@
           src: item.src,
           title: item.title,
           meta: `Arulville · ${item.category}`,
+          position: item.position,
           index: i,
           groupKey: 'gallery',
           animateFilter,
