@@ -343,29 +343,18 @@
       body: [p.detail],
     }));
 
-    const tilesHtml = d.photos
-      .map(
-        (p, i) => `
-        <figure class="media-mosaic-tile media-mosaic-tile--d${p.colDesktop} media-mosaic-tile--m${p.colMobile}">
-          <button
-            type="button"
-            class="media-mosaic-btn"
-            data-modal-group="media"
-            data-modal-index="${i}"
-            aria-label="Enlarge press feature: ${escapeHtml(p.caption)}"
-          >
-            <img
-              class="media-mosaic-img media-mosaic-img--${p.fit}"
-              src="${escapeHtml(p.src)}"
-              alt="${escapeHtml(p.caption)}"
-              loading="lazy"
-            />
-            <figcaption class="media-mosaic-overlay">
-              <span class="media-mosaic-tag">${escapeHtml(p.tag)}</span>
-              <h3 class="media-mosaic-title">${escapeHtml(p.caption)}</h3>
-            </figcaption>
-          </button>
-        </figure>`
+    // Same cards as the About photos, but clickable. Press clippings are tall,
+    // so anchor the crop to the top to keep each headline visible.
+    const cardsHtml = d.photos
+      .map((p, i) =>
+        galleryStyleCardHtml({
+          src: p.src,
+          title: p.caption,
+          meta: p.tag,
+          position: 'center top',
+          index: i,
+          groupKey: 'media',
+        })
       )
       .join('');
 
@@ -377,10 +366,8 @@
             <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
           </header>
 
-          <div class="media-prototype-card">
-            <div class="media-mosaic-grid">
-              ${tilesHtml}
-            </div>
+          <div class="photo-grid photo-grid--three">
+            ${cardsHtml}
           </div>
 
           <div class="prose-block">
@@ -455,7 +442,7 @@
 
   function initScrollReveals() {
     const targets = Array.from(
-      mainEl.querySelectorAll('.page-header-block, .gallery-card, .media-prototype-card, .prose-block')
+      mainEl.querySelectorAll('.page-header-block, .gallery-card, .prose-block')
     );
     if (!targets.length) return;
 
