@@ -172,11 +172,11 @@ a {
 }
 
 .desktop-nav-link:hover {
-  color: var(--accent-copper-hover);
+  color: var(--logo-copper);
 }
 
 .desktop-nav-link.is-active {
-  color: var(--accent-copper-hover);
+  color: var(--logo-copper);
 }
 
 .desktop-nav-link.is-active::after {
@@ -184,9 +184,9 @@ a {
   position: absolute;
   left: 0.78rem;
   right: 0.78rem;
-  bottom: 0.1rem;
-  height: 1.5px;
-  background-color: var(--accent-copper);
+  bottom: 0;
+  height: 3px;
+  background-color: var(--logo-copper);
 }
 
 .nav-divider {
@@ -204,8 +204,7 @@ a {
 }
 
 .desktop-nav-gallery.is-active {
-  background-color: rgba(177, 111, 69, 0.14);
-  border-color: var(--accent-copper);
+  border-color: var(--logo-copper);
 }
 
 .desktop-nav-gallery.is-active::after {
@@ -225,7 +224,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-copper);
+  color: var(--logo-copper);
 }
 
 .hamburger-btn {
@@ -250,7 +249,7 @@ a {
   display: block;
   width: 100%;
   height: 2.5px;
-  background-color: var(--accent-copper);
+  background-color: var(--logo-copper);
   border-radius: 1px;
   transition: transform 0.25s var(--ease-smooth), opacity 0.2s ease;
 }
@@ -325,8 +324,12 @@ a {
 
 .mobile-drawer-link:hover,
 .mobile-drawer-link.is-active {
-  color: var(--accent-copper-hover);
-  background-color: rgba(177, 111, 69, 0.08);
+  color: var(--logo-copper);
+  background-color: rgba(246, 189, 140, 0.14);
+}
+
+.mobile-drawer-link.is-active {
+  box-shadow: inset 4px 0 0 var(--logo-copper);
 }
 
 .mobile-drawer-num {
@@ -399,9 +402,10 @@ a {
 
 .page-subtitle {
   margin: 0;
-  color: var(--subheading-taupe);
+  color: var(--subheading-brown);
   font-family: var(--font-body);
   font-size: clamp(1.15rem, 2.5vw, 1.42rem);
+  font-weight: 600;
   font-style: italic;
   line-height: 1.45;
 }
@@ -1149,7 +1153,11 @@ a {
   }
 
   .page-subtitle {
-    font-size: clamp(1rem, 1.4vw, 1.14rem);
+    font-size: clamp(1.1rem, 1.6vw, 1.28rem);
+    width: max-content;
+    max-width: calc(100vw - 4rem);
+    margin-left: 50%;
+    transform: translateX(-50%);
   }
 
   .prose-block {
