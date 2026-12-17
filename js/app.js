@@ -40,6 +40,68 @@
       .replace(/'/g, '&#39;');
   }
 
+  // Words that should not be left hanging at the end of a line.
+  const LEADING_WORDS = new Set(
+    ('a an the of to in on at by for from with and or but nor as is are be not no its our it ' +
+      'has have was we that this these can may might must should do does did into than between within beneath').split(' ')
+  );
+
+  // Names and word pairs that must stay on one line.
+  const FIXED_PHRASES = [
+    'East Coast Road',
+    'Bay of Bengal',
+    'Tamil Nadu',
+    'Edakalinadu Island',
+    'Cheyyur Taluk',
+    'Chengalpattu District',
+    'architectural legacy',
+    'Vedanta studies',
+    'Khaleej Times',
+    'Deccan Chronicle',
+    'Antony Raj',
+    'beach house',
+    'hilltop cottage',
+    'open spaces',
+    'built form',
+    'carry forward',
+    'prevailing winds',
+  ];
+
+  // Longest run of characters kept on one line. Phones need a shorter limit.
+  const MAX_GROUP = Math.min(window.screen.width, window.screen.height) >= 600 ? 32 : 24;
+
+  // Headings and photo titles are set larger, so their groups are shorter.
+  const TITLE_GROUP = 18;
+
+  // Adds invisible no-break characters so lines wrap between phrases.
+  // The wording itself is never altered.
+  function keepPhrases(text, limit = MAX_GROUP) {
+    let str = String(text);
+    FIXED_PHRASES.forEach((name) => {
+      str = str.split(name).join(name.replace(/ /g, '\u00a0'));
+    });
+
+    const words = str.split(' ');
+    let out = words[words.length - 1];
+    let group = out.length;
+    for (let i = words.length - 2; i >= 0; i -= 1) {
+      const word = words[i];
+      const size = word.length + 1 + group;
+      const leads = LEADING_WORDS.has(word.split('—').pop().toLowerCase());
+      const startsSentence = i > 0 && /[.?!:]$/.test(words[i - 1]);
+      const isLastPair = i === words.length - 2;
+      const join = words[i + 1] === '—' || ((leads || startsSentence || isLastPair) && size <= limit);
+      out = word + (join ? '\u00a0' : ' ') + out;
+      group = join ? size : word.length;
+    }
+
+    return out.replace(/—/g, '\u2060—').replace(/(\w)-(?=\w)/g, '$1-\u2060');
+  }
+
+  function textHtml(text, limit) {
+    return escapeHtml(keepPhrases(text, limit));
+  }
+
   function getPageIndex(id) {
     return DATA.pages.findIndex((p) => p.id === id);
   }
@@ -106,10 +168,6 @@
     });
 
     mobileActiveLabelEl.textContent = activePage.label;
-    document.title =
-      activePage.id === 'home'
-        ? 'Arulville — An Architectural Legacy'
-        : `Arulville — ${activePage.label.charAt(0) + activePage.label.slice(1).toLowerCase()}`;
   }
 
   function galleryStyleCardHtml(opts) {
@@ -138,7 +196,7 @@
             loading="lazy"
           />
           <figcaption class="gallery-card-overlay">
-            <h3 class="gallery-card-title">${escapeHtml(opts.title)}</h3>
+            <h3 class="gallery-card-title">${textHtml(opts.title, TITLE_GROUP)}</h3>
             ${opts.meta ? `<span class="gallery-card-meta">${escapeHtml(opts.meta)}</span>` : ''}
           </figcaption>
         </${tag}>
@@ -200,8 +258,8 @@
       <section class="page-stage page-stage--tinted" id="about" data-section-id="about" aria-labelledby="about-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h1 class="page-title" id="about-title">${escapeHtml(d.title)}</h1>
-            <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
+            <h1 class="page-title" id="about-title">${textHtml(d.title, TITLE_GROUP)}</h1>
+            <p class="page-subtitle">${textHtml(d.subtitle)}</p>
           </header>
 
           <div class="photo-grid photo-grid--two">
@@ -209,7 +267,7 @@
           </div>
 
           <div class="prose-block">
-            ${d.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+            ${d.paragraphs.map((p) => `<p>${textHtml(p)}</p>`).join('')}
           </div>
         </div>
       </section>
@@ -229,8 +287,8 @@
       <section class="page-stage" id="philosophy" data-section-id="philosophy" aria-labelledby="philosophy-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h1 class="page-title" id="philosophy-title">${escapeHtml(d.title)}</h1>
-            <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
+            <h1 class="page-title" id="philosophy-title">${textHtml(d.title, TITLE_GROUP)}</h1>
+            <p class="page-subtitle">${textHtml(d.subtitle)}</p>
           </header>
 
           <div class="photo-grid photo-grid--three">
@@ -238,7 +296,7 @@
           </div>
 
           <div class="prose-block">
-            ${d.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+            ${d.paragraphs.map((p) => `<p>${textHtml(p)}</p>`).join('')}
           </div>
         </div>
       </section>
@@ -258,8 +316,8 @@
       <section class="page-stage page-stage--tinted" id="landscape" data-section-id="landscape" aria-labelledby="landscape-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h1 class="page-title" id="landscape-title">${escapeHtml(d.title)}</h1>
-            <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
+            <h1 class="page-title" id="landscape-title">${textHtml(d.title, TITLE_GROUP)}</h1>
+            <p class="page-subtitle">${textHtml(d.subtitle)}</p>
           </header>
 
           <div class="photo-grid photo-grid--three photo-grid--landscape">
@@ -267,7 +325,7 @@
           </div>
 
           <div class="prose-block">
-            ${d.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+            ${d.paragraphs.map((p) => `<p>${textHtml(p)}</p>`).join('')}
           </div>
         </div>
       </section>
@@ -287,8 +345,8 @@
       <section class="page-stage" id="legacy" data-section-id="legacy" aria-labelledby="legacy-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h1 class="page-title" id="legacy-title">${escapeHtml(d.title)}</h1>
-            <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
+            <h1 class="page-title" id="legacy-title">${textHtml(d.title, TITLE_GROUP)}</h1>
+            <p class="page-subtitle">${textHtml(d.subtitle)}</p>
           </header>
 
           <div class="photo-grid photo-grid--three legacy-photo-grid">
@@ -296,7 +354,7 @@
           </div>
 
           <div class="prose-block">
-            ${d.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+            ${d.paragraphs.map((p) => `<p>${textHtml(p)}</p>`).join('')}
             ${d.closing ? `<p class="prose-closing">${escapeHtml(d.closing)}</p>` : ''}
           </div>
         </div>
@@ -317,8 +375,8 @@
       <section class="page-stage page-stage--tinted" id="beyond" data-section-id="beyond" aria-labelledby="beyond-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h1 class="page-title" id="beyond-title">${escapeHtml(d.title)}</h1>
-            <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
+            <h1 class="page-title" id="beyond-title">${textHtml(d.title, TITLE_GROUP)}</h1>
+            <p class="page-subtitle">${textHtml(d.subtitle)}</p>
           </header>
 
           <div class="photo-grid photo-grid--beyond">
@@ -326,7 +384,7 @@
           </div>
 
           <div class="prose-block">
-            ${d.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+            ${d.paragraphs.map((p) => `<p>${textHtml(p)}</p>`).join('')}
             ${d.closing ? `<p class="prose-closing">${escapeHtml(d.closing)}</p>` : ''}
           </div>
         </div>
@@ -362,8 +420,8 @@
       <section class="page-stage" id="media" data-section-id="media" aria-labelledby="media-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h1 class="page-title" id="media-title">${escapeHtml(d.title)}</h1>
-            <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
+            <h1 class="page-title" id="media-title">${textHtml(d.title, TITLE_GROUP)}</h1>
+            <p class="page-subtitle">${textHtml(d.subtitle)}</p>
           </header>
 
           <div class="photo-grid photo-grid--three">
@@ -371,7 +429,7 @@
           </div>
 
           <div class="prose-block">
-            <p><strong>${escapeHtml(d.closingTitle)}</strong></p>
+            <p><strong>${textHtml(d.closingTitle)}</strong></p>
             ${d.closingSub ? `<p class="prose-closing">${escapeHtml(d.closingSub)}</p>` : ''}
           </div>
         </div>
@@ -425,8 +483,8 @@
       <section class="page-stage page-stage--tinted" id="gallery" data-section-id="gallery" aria-labelledby="gallery-title">
         <div class="page-content-wrap">
           <header class="page-header-block">
-            <h1 class="page-title" id="gallery-title">${escapeHtml(d.title)}</h1>
-            <p class="page-subtitle">${escapeHtml(d.subtitle)}</p>
+            <h1 class="page-title" id="gallery-title">${textHtml(d.title, TITLE_GROUP)}</h1>
+            <p class="page-subtitle">${textHtml(d.subtitle)}</p>
           </header>
 
           <div class="gallery-tabs" id="gallery-filters" role="tablist" aria-label="Filter gallery photographs">
@@ -497,7 +555,7 @@
     if (!item) return;
 
     lightboxKicker.textContent = item.kicker || '';
-    lightboxTitle.textContent = item.title || '';
+    lightboxTitle.textContent = keepPhrases(item.title || '');
 
     if (item.src) {
       lightboxImg.style.width = '';
@@ -519,7 +577,7 @@
     }
 
     lightboxBody.innerHTML = (item.body || [])
-      .map((p) => `<p>${escapeHtml(p)}</p>`)
+      .map((p) => `<p>${textHtml(p)}</p>`)
       .join('');
 
     const multiple = activeModalList.length > 1;
@@ -561,7 +619,6 @@
     lightboxBackdrop.setAttribute('aria-hidden', 'true');
   }
 
-  // Event Listeners
   hamburgerBtn.addEventListener('click', function () {
     const isOpen = mobileDrawerEl.classList.contains('is-open');
     setDrawerOpen(!isOpen);
@@ -654,7 +711,6 @@
     }
   });
 
-  // Initial Boot
   const requestedPage = (document.body.dataset.page || 'home').toLowerCase();
   const initialPage = DATA.pages.some((p) => p.id === requestedPage) ? requestedPage : 'home';
   renderRoute(initialPage);

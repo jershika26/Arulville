@@ -337,7 +337,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   Main Layout & Parchment Stage
+   Main layout
    -------------------------------------------------------------------------- */
 
 .site-main {
@@ -380,7 +380,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   Editorial Headings & Prose
+   Headings and text
    -------------------------------------------------------------------------- */
 
 .page-header-block {
@@ -434,8 +434,21 @@ a {
   font-size: clamp(1.15rem, 1.6vw, 1.28rem) !important;
 }
 
+/* Even line lengths, and no single words left on the last line */
+.page-title,
+.page-subtitle,
+.gallery-card-title,
+.lightbox-title {
+  text-wrap: balance;
+}
+
+.prose-block p,
+.lightbox-body p {
+  text-wrap: pretty;
+}
+
 /* --------------------------------------------------------------------------
-   Home Page (Mobile Prototype + Desktop Full-Bleed Hero + Editorial Intro)
+   Home page
    -------------------------------------------------------------------------- */
 
 .home-hero {
@@ -569,7 +582,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   Legacy Prototype Feature Cards
+   Legacy cards
    -------------------------------------------------------------------------- */
 
 .legacy-photo-grid .gallery-card {
@@ -581,7 +594,7 @@ a {
   object-fit: contain;
 }
 
-/* Gallery Tabs & Cards (Minimalist Rounded Overlay Grid) */
+/* Gallery tabs and cards */
 .gallery-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -749,7 +762,7 @@ a {
   }
 }
 
-/* Smooth Scroll Reveal Animations */
+/* Scroll reveal */
 .reveal-item {
   opacity: 0;
   transform: translateY(18px);
@@ -766,7 +779,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   Footer (Desktop Pagination Bar & Mobile Compact Bar)
+   Footer
    -------------------------------------------------------------------------- */
 
 .site-footer {
@@ -804,7 +817,7 @@ a {
   text-overflow: ellipsis;
 }
 
-/* Floating Circular Back-to-Top Button (Arulville Theme) */
+/* Back to top button */
 .floating-top-btn {
   position: fixed;
   right: 1rem;
@@ -858,7 +871,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   Lightbox & Editorial Reader Modal
+   Lightbox
    -------------------------------------------------------------------------- */
 
 .lightbox-backdrop {
@@ -971,7 +984,7 @@ a {
   display: inline-flex;
 }
 
-/* Pure Photo Mode — matches minimal floating showcase style */
+/* Lightbox: photo only, no text panel */
 .lightbox-backdrop--photo .lightbox-dialog {
   width: auto;
   max-width: 92vw;
@@ -1186,7 +1199,7 @@ a {
     display: none;
   }
 
-  /* Consistent 12-Column Grids on Desktop (1280px max width) */
+  /* Desktop grids (1280px max) */
   .photo-grid--two,
   .photo-grid--three,
   .photo-grid--beyond {
@@ -1453,5 +1466,12 @@ body * {
   body[data-page="home"],
   body[data-page="home"] .page-stage--home {
     min-height: 0;
+  }
+}
+
+/* Very narrow phones: keep heading phrases inside the column */
+@media (max-width: 359px) {
+  .page-title {
+    font-size: 1.6rem;
   }
 }
